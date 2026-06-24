@@ -1,0 +1,20 @@
+from django.urls import path
+from .views import menu_list,table_list,reserve_table,place_order,inventory_list,sales_report,stock_alerts,reservation_list,cancel_reservation,menu_detail,update_order_status,dashboard,menu_page,reservation_page,orders_page,inventory_page,reports_page,delete_menu
+urlpatterns=[path('menu/',menu_list),
+path('tables/',table_list),
+path('reserve/',reserve_table),
+path('orders/',place_order),
+path('inventory/',inventory_list),
+path('sales-report/',sales_report),
+path('stock-alerts/',stock_alerts),
+path('reservations/',reservation_list),
+path('reservation/<int:reservation_id>/',cancel_reservation),
+path('menu/<int:menu_id>/',menu_detail),
+path('orders/<int:order_id>/status/',update_order_status),
+path('',dashboard),
+path('menu-page/',menu_page),
+path('reservation-page/',reservation_page),
+path('orders-page/',orders_page),
+path('inventory-page/',inventory_page),
+path('reports-page/',reports_page),
+path('delete-menu/<int:id>/',delete_menu),]

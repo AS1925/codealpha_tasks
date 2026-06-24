@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">📊 Reports Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <div class="card p-4 text-center">
+
+            <h3>Total Sales</h3>
+
+            <h1>
+                ₹{{ total_sales }}
+            </h1>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card p-4">
+
+            <h4>⚠ Low Stock Alerts</h4>
+
+            <ul class="list-group">
+
+                {% for item in low_stock %}
+
+                <li class="list-group-item">
+
+                    {{item.ingredient}}
+                    ({{item.quantity}})
+
+                </li>
+
+                {% empty %}
+
+                <li class="list-group-item">
+                    No Alerts
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

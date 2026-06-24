@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">📅 Table Reservations</h2>
+
+<div class="card p-4 mb-4">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <input type="text"
+                       name="customer_name"
+                       class="form-control"
+                       placeholder="Customer Name"
+                       required>
+            </div>
+
+            <div class="col-md-4">
+
+                <select name="table" class="form-control">
+
+                    {% for table in tables %}
+
+                    {% if table.available %}
+
+                    <option value="{{ table.id }}">
+                        Table {{ table.table_number }}
+                    </option>
+
+                    {% endif %}
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4">
+                <input type="datetime-local"
+                       name="reservation_time"
+                       class="form-control"
+                       required>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary mt-3">
+            Reserve Table
+        </button>
+
+    </form>
+
+</div>
+
+<div class="card p-3">
+
+    <h4>Current Reservations</h4>
+
+    <table class="table">
+
+        <thead>
+
+        <tr>
+            <th>Customer</th>
+            <th>Table</th>
+            <th>Time</th>
+        </tr>
+
+        </thead>
+        <td>
+
+<a href="/cancel-reservation/{{reservation.id}}/"
+   class="btn btn-danger btn-sm">
+
+   Cancel
+
+</a>
+
+</td>
+
+        <tbody>
+
+        {% for reservation in reservations %}
+
+        <tr>
+
+            <td>{{ reservation.customer_name }}</td>
+
+            <td>
+                Table {{ reservation.table.table_number }}
+            </td>
+
+            <td>{{ reservation.reservation_time }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+        
+
+    </table>
+
+</div>
+
+{% endblock %}

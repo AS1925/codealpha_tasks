@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">📦 Inventory Management</h2>
+
+<div class="card p-4 mb-4">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <input type="text"
+                       name="ingredient"
+                       class="form-control"
+                       placeholder="Ingredient Name"
+                       required>
+            </div>
+
+            <div class="col-md-3">
+                <input type="number"
+                       name="quantity"
+                       class="form-control"
+                       placeholder="Quantity"
+                       required>
+            </div>
+
+            <div class="col-md-3">
+                <input type="number"
+                       name="threshold"
+                       class="form-control"
+                       placeholder="Threshold"
+                       required>
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-success w-100">
+                    Add
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div class="card p-3">
+
+    <table class="table">
+
+        <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Ingredient</th>
+            <th>Quantity</th>
+            <th>Threshold</th>
+            <th>Status</th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for item in inventory %}
+
+        <tr>
+
+            <td>{{item.id}}</td>
+            <td>{{item.ingredient}}</td>
+            <td>{{item.quantity}}</td>
+            <td>{{item.threshold}}</td>
+
+            <td>
+
+                {% if item.quantity <= item.threshold %}
+
+                    <span class="badge bg-danger">
+                        Low Stock
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-success">
+                        Available
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Dashboard
+</h2>
+<div class="card p-4 mb-4">
+
+    <h2>
+        Welcome to Restaurant Management System
+    </h2>
+
+    <p>
+
+        Manage menu items,
+        reservations,
+        orders,
+        inventory and reports.
+
+    </p>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-3">
+
+        <div class="card dashboard-card p-4 text-center">
+            <h1>{{total_menu}}</h1>
+            <h4>🍕 Menu</h4>
+
+            <p>Manage Food Items</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card dashboard-card p-4 text-center">
+            <h1>{{total_tables}}</h1>
+            <h4>🪑 Tables</h4>
+
+            <p>Manage Tables</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card dashboard-card p-4 text-center">
+            <h1>{{total_order}}</h1>
+            <h4>📋 Orders</h4>
+
+            <p>Manage Orders</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card dashboard-card p-4 text-center">
+            <h1>{{total_inventory}}</h1>
+            <h4>📦 Inventory</h4>
+
+            <p>Manage Stock</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

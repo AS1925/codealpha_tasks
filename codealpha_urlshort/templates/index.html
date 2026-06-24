@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            height: 100vh;
+        }
+
+        .container {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+            width: 400px;
+
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-bottom: 15px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 5px;
+        }
+
+        button {
+
+            padding: 12px 20px;
+
+            background-color: #007bff;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+            font-size:16px;
+            transition:0.5s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform:scale(1.05)
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+        .result-box {
+
+            background-color: #f0f8ff;
+
+            padding: 15px;
+
+            border-radius: 5px;
+
+            margin-top: 15px;
+        }
+
+        .copy-btn {
+
+            margin-top: 10px;
+
+            background-color: green;
+        }
+
+        .copy-btn:hover {
+            background-color: darkgreen;
+        }
+
+        a {
+            color: blue;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>URL Shortener</h1>
+
+        <input type="text" id="urlInput" placeholder="Enter your long URL">
+
+        <button onclick="shortenURL()">Shorten URL</button>
+
+        <div id="result"></div>
+        <div id="loading" style="display:none; margin-top:15px;">
+        Processing... </div>
+
+    </div>
+
+    <script>
+
+        async function shortenURL() {
+
+    const url = document.getElementById("urlInput").value;
+
+    const loading = document.getElementById("loading");
+
+    const resultDiv = document.getElementById("result");
+
+    loading.style.display = "block";
+
+    resultDiv.innerHTML = "";
+
+    try {
+
+        const response = await fetch("/shorten", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                url: url
+            })
+
+        });
+
+        const data = await response.json();
+
+        loading.style.display = "none";
+
+        if (data.short_url) {
+
+            resultDiv.innerHTML = `
+
+                <div class="result-box">
+
+                    <p><strong>Short URL:</strong></p>
+
+                    <a href="${data.short_url}" target="_blank">
+                        ${data.short_url}
+                    </a>
+
+                    <br>
+
+                    <button class="copy-btn"
+                        onclick="copyURL('${data.short_url}')">
+
+                        Copy URL
+
+                    </button>
+
+                </div>
+            `;
+
+        } else {
+
+            resultDiv.innerHTML = `
+                <p style="color:red;">
+                    ${data.error}
+                </p>
+            `;
+        }
+
+    } catch (error) {
+
+        loading.style.display = "none";
+
+        resultDiv.innerHTML = `
+            <p style="color:red;">
+                Something went wrong
+            </p>
+        `;
+    }
+}
+function copyURL(url) {
+
+    navigator.clipboard.writeText(url);
+
+    alert("Copied to clipboard!");
+}
+
+    </script>
+
+</body>
+
+</html>

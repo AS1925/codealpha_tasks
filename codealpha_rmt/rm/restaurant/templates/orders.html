@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">📋 Place Order</h2>
+
+<div class="card p-4">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <label>Table</label>
+
+                <select class="form-control"
+                        name="table">
+
+                    {% for table in tables %}
+
+                    <option value="{{table.id}}">
+                        Table {{table.table_number}}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label>Menu Item</label>
+
+                <select class="form-control"
+                        name="menu_item">
+
+                    {% for item in menu_items %}
+
+                    <option value="{{item.id}}">
+                        {{item.name}}
+                        (₹{{item.price}})
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label>Quantity</label>
+
+                <input type="number"
+                       name="quantity"
+                       min="1"
+                       class="form-control"
+                       required>
+
+            </div>
+
+        </div>
+
+        <button class="btn btn-success mt-3">
+
+            Place Order
+
+        </button>
+
+    </form>
+
+</div>
+
+<br>
+
+<div class="card p-3">
+
+    <h4>Recent Orders</h4>
+
+    <table class="table">
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Table</th>
+            <th>Total</th>
+            <th>Status</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for order in orders %}
+
+        <tr>
+
+            <td>{{order.id}}</td>
+
+            <td>
+                {{order.table.table_number}}
+            </td>
+
+            <td>
+                ₹{{order.total_amount}}
+            </td>
+
+            <td>
+                {{order.status}}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
